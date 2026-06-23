@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Submundo 808</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:20px;
+    overflow-x:hidden;
+    background:#050510;
+    color:#ffffff;
+    font-family:'Poppins', sans-serif;
+    text-align:center;
+}
+
+#particles{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.foto-convite {
+    width: 85%;
+    max-width: 320px;
+    height: auto;
+    border-radius: 15px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+h1,h2,p,div,span,.subtitle,.event{
+    color:#ffffff;
+}
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ff00ff; }
+    to{
+        text-shadow:0 0 20px #ff00ff,0 0 40px #00ffff,0 0 60px #ff00ff;
+    }
+}
+
+.countdown{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+
+.box{
+    background:rgba(255,255,255,.08);
+    padding:20px;
+    border-radius:15px;
+    min-width:90px;
+    backdrop-filter:blur(8px);
+}
+
+.box span{
+    display:block;
+    font-size:2rem;
+    color:#00ffff;
+    font-weight:bold;
+}
+
+.event{
+    max-width:800px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(8px);
+}
+
+.botoes-container {
+    position: relative;
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    transition: background 0.2s;
+}
+
+.sim{
+    background:#00ff95;
+    color:#000;
+}
+
+.nao{
+    background:#ff3d71;
+    color:#fff;
+    position: relative;
+    z-index: 10;
+}
+
+#resultado{
+    color:#00ff95;
+    font-size:1.3rem;
+    font-weight:bold;
+    margin-top:20px;
+}
+</style>
+</head> 
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="startMessage" style="position:fixed;inset:0;background:#050510;display:flex;justify-content:center;align-items:center;font-size:2rem;z-index:9999;cursor:pointer;">
+🎵 Clique para entrar 🎵
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="Video Project.m4a" type="audio/mp4">
+</audio>
+
+<img src="foto.png" class="foto-convite" alt="Foto do Convite">
+
+<h1>📢 Atenção, Letícia Neme!</h1>
+
+<div class="countdown">
+<div class="box"><span id="dias">00</span>Dias</div>
+<div class="box"><span id="horas">00</span>Horas</div>
+<div class="box"><span id="minutos">00</span>Min</div>
+<div class="box"><span id="segundos">00</span>Seg</div>
+</div>
+
+<p class="subtitle">
+Convite exclusivo, intransferível e sem negação.
+</p>
+
+<div class="event">
+<h2>🎶 Operação Submundo 808</h2>
+
+<p>Olá, Letícia Neme.</p>
+
+<p>Após uma investigação extremamente séria e totalmente imparcial, concluí que o Submundo 808 em Campinas ficaria muito melhor com a sua presença ao meu lado.</p>
+
+<p>Por isso, venho oficialmente convidar você para me acompanhar nessa missão de criar memórias, dar risada, vários beijos se você quiser (por favor) .</p>
+
+<p>
+✅ Música boa<br>
+✅ Conversas aleatórias<br>
+✅ Risadas <br>
+✅ eu ao seu lado<br>
+✅ a gente juntinho❤️ 
+</p>
+</div>
+
+<h2>Você aceitaria esse convite?</h2>
+
+<div class="botoes-container">
+    <button class="btn sim" onclick="aceitou()">Sim, bora! 😎</button>
+    <button class="btn nao" id="nao">Não 🤨</button>
+</div>
+
+<div id="resultado"></div>
+
+<script>
+function aceitou(){
+document.getElementById("resultado").innerHTML =
+"🎉 Excelente decisão, Letícia! por que se não eu ia em Ribeirão te sequestrar pra ir cmg. ❤️";
+}
+
+const botaoNao = document.getElementById("nao");
+
+function desviar() {
+    botaoNao.style.position = "fixed";
+    const larguraTela = window.innerWidth - 150;
+    const alturaTela = window.innerHeight - 80;
+    
+    const novoX = Math.floor(Math.random() * larguraTela);
+    const novoY = Math.floor(Math.random() * alturaTela);
+    
+    botaoNao.style.left = novoX + "px";
+    botaoNao.style.top = novoY + "px";
+}
+
+botaoNao.addEventListener("mouseover", desviar);
+botaoNao.addEventListener("touchstart", (e) => {
+    e.preventDefault(); 
+    desviar();
+});
+
+const dataEvento = new Date("2026-06-27 21:00:00");
+
+setInterval(()=>{
+const agora = new Date();
+const diff = dataEvento - agora;
+
+document.getElementById("dias").innerText = Math.floor(diff/1000/60/60/24);
+document.getElementById("horas").innerText = Math.floor(diff/1000/60/60)%24;
+document.getElementById("minutos").innerText = Math.floor(diff/1000/60)%60;
+document.getElementById("segundos").innerText = Math.floor(diff/1000)%60;
+},1000);
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+const particles = [];
+
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+dx:(Math.random()-0.5),
+dy:(Math.random()-0.5)
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+p.x += p.dx;
+p.y += p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="#00ffff";
+ctx.fill();
+});
+
+requestAnimationFrame(animate);
+}
+animate();
+
+// CORREÇÃO DA TELA INICIAL: Garante a entrada mesmo se o som falhar
+const tela = document.getElementById("startMessage");
+const musica = document.getElementById("bgMusic");
+
+tela.addEventListener("click", () => {
+    musica.play().catch(error => {
+        console.log("Áudio bloqueado ou não encontrado, abrindo o site mesmo assim.");
+    });
+    tela.style.display = "none";
+});
+</script>
+
+</body>
+</html>
